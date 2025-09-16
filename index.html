@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>屏山县龙华镇八仙山 - 官方网站</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D6A4F',
+                        secondary: '#D8F3DC',
+                        accent: '#E9C46A',
+                        dark: '#1B4332',
+                        light: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                        'zoom-in': 'zoomIn 0.3s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        zoomIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+            .bg-gradient-primary {
+                background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%);
+            }
+            .bg-gradient-secondary {
+                background: linear-gradient(135deg, #D8F3DC 0%, #B7E4C7 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .carousel-item {
+                opacity: 0;
+                transition: opacity 1s ease-in-out;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+            .carousel-item.active {
+                opacity: 1;
+                z-index: 1;
+            }
+            .product-card {
+                perspective: 1000px;
+            }
+            .product-card-inner {
+                transition: transform 0.6s;
+                transform-style: preserve-3d;
+            }
+            .product-card:hover .product-card-inner {
+                transform: rotateY(10deg) scale(1.02);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-light">
+    <!-- 顶部导航栏 -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/29a547387cf546109598d4de665fe310~tplv-a9rns2rl98-image.image?rcl=20250915130701360043991A2EE4175C08&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760504880&x-signature=krNQ7pVatTkQdcplq%2FjeqAgd4v0%3D" alt="八仙山景区Logo" class="h-12">
+                <div class="ml-3">
+                    <h1 class="text-xl font-bold text-primary">屏山县龙华镇八仙山</h1>
+                    <p class="text-xs text-gray-500">国家级自然保护区</p>
+                </div>
+            </div>
+            
+            <!-- 桌面端导航菜单 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-primary font-medium hover:text-dark transition-all-300">首页</a>
+                <a href="#products" class="text-gray-600 font-medium hover:text-primary transition-all-300">景点介绍</a>
+                <a href="#services" class="text-gray-600 font-medium hover:text-primary transition-all-300">旅游服务</a>
+                <a href="#about" class="text-gray-600 font-medium hover:text-primary transition-all-300">关于我们</a>
+                <a href="#contact" class="text-gray-600 font-medium hover:text-primary transition-all-300">联系我们</a>
+            </div>
+            
+            <!-- 移动端汉堡菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-600 hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden bg-white shadow-lg hidden animate-fade-in">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="text-primary font-medium py-2 hover:bg-secondary px-3 rounded transition-all-300">首页</a>
+                <a href="#products" class="text-gray-600 font-medium py-2 hover:bg-secondary px-3 rounded transition-all-300">景点介绍</a>
+                <a href="#services" class="text-gray-600 font-medium py-2 hover:bg-secondary px-3 rounded transition-all-300">旅游服务</a>
+                <a href="#about" class="text-gray-600 font-medium py-2 hover:bg-secondary px-3 rounded transition-all-300">关于我们</a>
+                <a href="#contact" class="text-gray-600 font-medium py-2 hover:bg-secondary px-3 rounded transition-all-300">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 轮播图模块 -->
+    <section id="home" class="pt-16 relative h-screen overflow-hidden">
+        <div id="carousel" class="w-full h-full">
+            <!-- 轮播图1 -->
+            <div class="carousel-item active">
+                <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/1c650005ed4729918ecb~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=QIxqS9d84WfW7%2BiYC9en7YZYysg%3D" alt="八仙山大佛" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4 text-shadow-lg animate-fade-in">八仙山大佛</h2>
+                        <p class="text-xl md:text-2xl mb-8 text-shadow animate-slide-up">千年古佛，崖壁奇观</p>
+                        <a href="#products" class="bg-primary hover:bg-dark text-white font-bold py-3 px-8 rounded-full transition-all-300 inline-block animate-slide-up">探索景点</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 轮播图2 -->
+            <div class="carousel-item">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/329852f74e0c4e1d8aeeac6815333c32~tplv-a9rns2rl98-image.image?rcl=20250915130701360043991A2EE4175C08&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760504878&x-signature=0qD8iFdEdQpk5EvoORHjd4X59Z4%3D" alt="八仙山自然风光" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4 text-shadow-lg">山水仙境</h2>
+                        <p class="text-xl md:text-2xl mb-8 text-shadow">自然与人文的完美融合</p>
+                        <a href="#services" class="bg-primary hover:bg-dark text-white font-bold py-3 px-8 rounded-full transition-all-300 inline-block">旅游服务</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 轮播图3 -->
+            <div class="carousel-item">
+                <img src="https://p26-doubao-search-sign.byteimg.com/labis/0b08a7e8d682fb6245f521dff4946638~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=7ItKuCs8teeveFDAyA2cGgCKTqQ%3D" alt="八仙山景区" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                    <div class="text-center text-white px-4">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-4 text-shadow-lg">生态宝库</h2>
+                        <p class="text-xl md:text-2xl mb-8 text-shadow">国家级自然保护区</p>
+                        <a href="#about" class="bg-primary hover:bg-dark text-white font-bold py-3 px-8 rounded-full transition-all-300 inline-block">了解更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 轮播图控制按钮 -->
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center space-x-3 z-10">
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition-all-300 active"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition-all-300"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition-all-300"></button>
+        </div>
+        
+        <!-- 轮播图左右箭头 -->
+        <button class="carousel-control-prev absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all-300 z-10">
+            <i class="fa fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control-next absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-30 hover:bg-opacity-50 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all-300 z-10">
+            <i class="fa fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <!-- 产品展示区 -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">景点介绍</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">探索八仙山的自然与人文景观，感受千年文化底蕴与壮丽自然风光的完美融合</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 景点1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/3ddb6282250db348f9a27e4d8d0fcfa8~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096838&x-signature=3clHc2kx4LjYCdBYrDM6FBXHbZQ%3D" alt="八仙山大佛" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">八仙山大佛</h3>
+                            <p class="text-gray-600 mb-4">建于唐代的弥勒佛石像，高32米，是世界第一大立佛，崖壁雕刻艺术的杰作。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="1">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/2ecc00046be74cdefae7~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=iSH6sMrBroBKf8Wfzsnhdpc6R5o%3D" alt="八仙山自然风光" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">龙门峡谷</h3>
+                            <p class="text-gray-600 mb-4">幽深峡谷，溪流潺潺，两岸奇峰耸立，是徒步探险和自然风光爱好者的天堂。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="2">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/e8f9dc172bdefb344dbfe883ea8e0e2a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=VW%2FWodg7P%2FnqSAtVVEQESjYOecg%3D" alt="八仙山景区" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">龙华古镇</h3>
+                            <p class="text-gray-600 mb-4">保存完好的明清古镇，石板街道，古色古香的建筑，展现了川南传统风貌。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="3">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/4bf855222414a04ca40542c222bc057a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096851&x-signature=vZaKUsSAYG%2Bh0zS4yF8IBMXSwIU%3D" alt="八仙山红叶" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">红叶谷</h3>
+                            <p class="text-gray-600 mb-4">秋季赏红叶的绝佳地点，漫山遍野的红叶如火焰般燃烧，景色壮观。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="4">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/31ab000a75be36427ead~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=JljxYrV8XyDnP9GnFqoUDdSX%2FN0%3D" alt="八仙山星空" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">星空观测台</h3>
+                            <p class="text-gray-600 mb-4">远离城市光污染的绝佳观星地点，夜晚繁星点点，银河清晰可见。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="5">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点6 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="product-card-inner">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/21cf70e8a8708c50a89d6872ee6ce495~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=sLUNw%2BS%2BTbm0JX6totUAO4hycWw%3D" alt="八仙山自然保护区" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary mb-2">自然保护区</h3>
+                            <p class="text-gray-600 mb-4">国家级自然保护区，拥有丰富的生物多样性，是动植物研究和生态旅游的胜地。</p>
+                            <button class="view-details text-primary hover:text-dark font-medium flex items-center transition-all-300" data-id="6">
+                                查看详情 <i class="fa fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅游服务 -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">旅游服务</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们提供全方位的旅游服务，让您的八仙山之旅更加舒适、便捷、难忘</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 服务1 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-map-marker text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">景区导览</h3>
+                    <p class="text-gray-600">提供专业导游服务，带您深入了解八仙山的历史文化和自然景观，让您的旅程更加丰富多彩。</p>
+                </div>
+                
+                <!-- 服务2 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-bed text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">住宿预订</h3>
+                    <p class="text-gray-600">提供景区内及周边多种类型住宿选择，从经济型到高端度假酒店，满足不同游客需求。</p>
+                </div>
+                
+                <!-- 服务3 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-cutlery text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">餐饮服务</h3>
+                    <p class="text-gray-600">景区内设有多家餐厅，提供当地特色美食和各类餐饮选择，满足您的味蕾需求。</p>
+                </div>
+                
+                <!-- 服务4 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-bus text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">交通接驳</h3>
+                    <p class="text-gray-600">提供景区内观光车服务和周边地区的交通接驳，方便您的出行。</p>
+                </div>
+                
+                <!-- 服务5 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-camera text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">摄影服务</h3>
+                    <p class="text-gray-600">提供专业摄影向导和摄影服务，帮助您捕捉八仙山最美的瞬间。</p>
+                </div>
+                
+                <!-- 服务6 -->
+                <div class="bg-white rounded-lg p-8 shadow-md card-hover">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fa fa-gift text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-3">纪念品商店</h3>
+                    <p class="text-gray-600">景区内设有纪念品商店，提供各种具有八仙山特色的纪念品和手工艺品。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">关于八仙山</h2>
+                    <p class="text-gray-600 mb-4">屏山县龙华镇八仙山位于四川省宜宾市屏山县龙华镇境内，是国家级自然保护区，以其独特的自然风光和深厚的文化底蕴闻名遐迩。</p>
+                    <p class="text-gray-600 mb-4">八仙山最著名的景点是建于唐代的八仙山大佛，高32米，是世界第一大立佛，也是中国佛教文化的重要遗产。此外，八仙山还有龙门峡谷、龙华古镇、红叶谷等众多自然和人文景观。</p>
+                    <p class="text-gray-600 mb-6">作为国家级自然保护区，八仙山拥有丰富的生物多样性，是动植物研究和生态旅游的理想目的地。这里四季景色各异，春有山花烂漫，夏有绿荫蔽日，秋有红叶满山，冬有银装素裹，是您休闲度假、观光旅游、科学考察的绝佳选择。</p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="bg-primary hover:bg-dark text-white font-bold py-3 px-6 rounded-full transition-all-300 inline-block">联系我们</a>
+                        <a href="#products" class="border border-primary text-primary hover:bg-primary hover:text-white font-bold py-3 px-6 rounded-full transition-all-300 inline-block">探索景点</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/4e0ab8a7caa20bc128c7feeb68c248bb~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096838&x-signature=mXJX2Gx7wWHTfRlL2qKjNFfR9ns%3D" alt="八仙山大佛" class="rounded-lg shadow-md h-48 object-cover">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/0b08a7e8d682fb6245f521dff4946638~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=7ItKuCs8teeveFDAyA2cGgCKTqQ%3D" alt="八仙山风景" class="rounded-lg shadow-md h-48 object-cover">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/2ecc00046be74cdefae7~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=iSH6sMrBroBKf8Wfzsnhdpc6R5o%3D" alt="八仙山自然风光" class="rounded-lg shadow-md h-48 object-cover">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/4bf855222414a04ca40542c222bc057a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096851&x-signature=vZaKUsSAYG%2Bh0zS4yF8IBMXSwIU%3D" alt="八仙山红叶" class="rounded-lg shadow-md h-48 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系表单 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">联系我们</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">如果您有任何问题或需要更多信息，请随时与我们联系，我们将竭诚为您服务</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的姓名" required>
+                                <p class="text-red-500 text-sm mt-1 hidden"></p>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">电话</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的电话号码" required>
+                                <p class="text-red-500 text-sm mt-1 hidden"></p>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的邮箱地址" required>
+                            <p class="text-red-500 text-sm mt-1 hidden"></p>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言内容</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="请输入您的留言内容" required></textarea>
+                            <p class="text-red-500 text-sm mt-1 hidden"></p>
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="w-full bg-primary hover:bg-dark text-white font-bold py-3 px-6 rounded-lg transition-all-300">提交</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="lg:w-1/2 lg:pl-10">
+                    <div class="bg-gray-50 p-8 rounded-lg h-full">
+                        <h3 class="text-xl font-bold text-primary mb-6">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">地址</h4>
+                                    <p class="text-gray-600">四川省宜宾市屏山县龙华镇八仙山景区</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">电话</h4>
+                                    <p class="text-gray-600">0831-5722XXX</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">邮箱</h4>
+                                    <p class="text-gray-600">info@baxianshan.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fa fa-clock-o text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">开放时间</h4>
+                                    <p class="text-gray-600">周一至周日 8:00-18:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-gray-800 mb-4">关注我们</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-weixin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-weibo"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                                    <i class="fa fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/29a547387cf546109598d4de665fe310~tplv-a9rns2rl98-image.image?rcl=20250915130701360043991A2EE4175C08&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1760504880&x-signature=krNQ7pVatTkQdcplq%2FjeqAgd4v0%3D" alt="八仙山景区Logo" class="h-10">
+                        <div class="ml-3">
+                            <h3 class="text-lg font-bold">八仙山景区</h3>
+                            <p class="text-xs text-gray-400">国家级自然保护区</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">探索自然奇观，感受千年文化，八仙山欢迎您的到来。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-all-300">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-all-300">首页</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-all-300">景点介绍</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition-all-300">旅游服务</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-all-300">关于我们</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-all-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">服务项目</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">景区导览</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">住宿预订</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">餐饮服务</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">交通接驳</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all-300">摄影服务</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">四川省宜宾市屏山县龙华镇八仙山景区</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">0831-5722XXX</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">info@baxianshan.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-gray-400 mt-1 mr-3"></i>
+                            <span class="text-gray-400">周一至周日 8:00-18:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 屏山县龙华镇八仙山景区. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 景点详情模态框 -->
+    <div id="product-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modal-title" class="text-2xl font-bold text-primary"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i class="fa fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content" class="space-y-6">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-dark text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all-300 opacity-0 invisible">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 关闭移动端菜单
+                    mobileMenu.classList.add('hidden');
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 轮播图功能
+            const carousel = document.getElementById('carousel');
+            const carouselItems = carousel.querySelectorAll('.carousel-item');
+            const carouselDots = carousel.querySelectorAll('.carousel-dot');
+            const prevButton = carousel.querySelector('.carousel-control-prev');
+            const nextButton = carousel.querySelector('.carousel-control-next');
+            let currentIndex = 0;
+            let carouselInterval;
+            
+            // 初始化轮播图
+            function initCarousel() {
+                showSlide(0);
+                startCarousel();
+            }
+            
+            // 显示指定索引的幻灯片
+            function showSlide(index) {
+                // 隐藏所有幻灯片
+                carouselItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // 重置所有指示点
+                carouselDots.forEach(dot => {
+                    dot.classList.remove('bg-opacity-100');
+                    dot.classList.add('bg-opacity-50');
+                });
+                
+                // 显示当前幻灯片和指示点
+                carouselItems[index].classList.add('active');
+                carouselDots[index].classList.remove('bg-opacity-50');
+                carouselDots[index].classList.add('bg-opacity-100');
+                
+                // 更新当前索引
+                currentIndex = index;
+            }
+            
+            // 开始轮播
+            function startCarousel() {
+                carouselInterval = setInterval(() => {
+                    let nextIndex = (currentIndex + 1) % carouselItems.length;
+                    showSlide(nextIndex);
+                }, 5000);
+            }
+            
+            // 停止轮播
+            function stopCarousel() {
+                clearInterval(carouselInterval);
+            }
+            
+            // 上一张幻灯片
+            function prevSlide() {
+                let prevIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+                showSlide(prevIndex);
+            }
+            
+            // 下一张幻灯片
+            function nextSlide() {
+                let nextIndex = (currentIndex + 1) % carouselItems.length;
+                showSlide(nextIndex);
+            }
+            
+            // 点击指示点切换幻灯片
+            carouselDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // 点击上一张按钮
+            prevButton.addEventListener('click', prevSlide);
+            
+            // 点击下一张按钮
+            nextButton.addEventListener('click', nextSlide);
+            
+            // 鼠标悬停时停止轮播
+            carousel.addEventListener('mouseenter', stopCarousel);
+            
+            // 鼠标离开时开始轮播
+            carousel.addEventListener('mouseleave', startCarousel);
+            
+            // 初始化轮播图
+            initCarousel();
+            
+            // 景点详情模态框
+            const productModal = document.getElementById('product-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModal = document.getElementById('close-modal');
+            const viewDetailsButtons = document.querySelectorAll('.view-details');
+            
+            // 景点详情数据
+            const productDetails = [
+                {
+                    id: 1,
+                    title: "八仙山大佛",
+                    images: [
+                        "https://p3-doubao-search-sign.byteimg.com/labis/3ddb6282250db348f9a27e4d8d0fcfa8~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096838&x-signature=3clHc2kx4LjYCdBYrDM6FBXHbZQ%3D",
+                        "https://p3-doubao-search-sign.byteimg.com/labis/4e0ab8a7caa20bc128c7feeb68c248bb~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096838&x-signature=mXJX2Gx7wWHTfRlL2qKjNFfR9ns%3D"
+                    ],
+                    description: "八仙山大佛位于四川省宜宾市屏山县龙华镇八仙山上，是世界第一大立佛，也是中国佛教文化的重要遗产。大佛建于唐代，高32米，依山崖而凿，气势恢宏，形态庄严。",
+                    details: [
+                        "建造年代：唐代",
+                        "高度：32米",
+                        "材质：红砂岩",
+                        "地位：世界第一大立佛",
+                        "保护级别：全国重点文物保护单位"
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "龙门峡谷",
+                    images: [
+                        "https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/2ecc00046be74cdefae7~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=iSH6sMrBroBKf8Wfzsnhdpc6R5o%3D"
+                    ],
+                    description: "龙门峡谷是八仙山最壮观的自然景观之一，峡谷幽深，溪流潺潺，两岸奇峰耸立，古树参天。这里是徒步探险和自然风光爱好者的天堂，四季景色各异，让人流连忘返。",
+                    details: [
+                        "长度：约5公里",
+                        "最高海拔：1200米",
+                        "特色景观：龙门瀑布、一线天、奇石阵",
+                        "适合活动：徒步、摄影、野餐",
+                        "最佳游览时间：春季、秋季"
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "龙华古镇",
+                    images: [
+                        "https://p26-doubao-search-sign.byteimg.com/labis/e8f9dc172bdefb344dbfe883ea8e0e2a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=VW%2FWodg7P%2FnqSAtVVEQESjYOecg%3D"
+                    ],
+                    description: "龙华古镇位于八仙山脚下，是一座保存完好的明清古镇。古镇内石板街道蜿蜒曲折，古色古香的建筑鳞次栉比，展现了川南传统风貌。这里不仅是历史文化的见证，也是体验当地民俗风情的好去处。",
+                    details: [
+                        "历史：始建于宋代，兴盛于明清",
+                        "特色建筑：明清风格民居、古戏台、禹王宫",
+                        "特色美食：龙华古镇豆腐干、屏山腊肉",
+                        "民俗活动：龙华庙会、传统手工艺制作",
+                        "开放时间：全天开放"
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "红叶谷",
+                    images: [
+                        "https://p26-doubao-search-sign.byteimg.com/labis/4bf855222414a04ca40542c222bc057a~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096851&x-signature=vZaKUsSAYG%2Bh0zS4yF8IBMXSwIU%3D"
+                    ],
+                    description: "红叶谷是八仙山秋季最美丽的景点之一，每当深秋时节，漫山遍野的红叶如火焰般燃烧，景色壮观。这里是摄影爱好者的天堂，也是游客欣赏秋景的绝佳去处。",
+                    details: [
+                        "最佳观赏时间：10月下旬至11月中旬",
+                        "主要树种：枫树、槭树、黄栌",
+                        "观赏路线：红叶谷步道（全长3公里）",
+                        "特色活动：红叶摄影大赛、秋日野餐",
+                        "门票：包含在景区通票内"
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "星空观测台",
+                    images: [
+                        "https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/31ab000a75be36427ead~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=JljxYrV8XyDnP9GnFqoUDdSX%2FN0%3D"
+                    ],
+                    description: "八仙山星空观测台位于海拔1200米的山顶，远离城市光污染，是观星的绝佳地点。夜晚，繁星点点，银河清晰可见，仿佛伸手可及。这里不仅是天文爱好者的天堂，也是浪漫情侣的约会胜地。",
+                    details: [
+                        "海拔高度：1200米",
+                        "观测设备：专业天文望远镜",
+                        "最佳观测时间：晴朗的夜晚，特别是夏季和秋季",
+                        "特色活动：星空摄影、天文知识讲座、夜间观星导览",
+                        "开放时间：19:00-22:00（需提前预约）"
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "自然保护区",
+                    images: [
+                        "https://p26-doubao-search-sign.byteimg.com/labis/21cf70e8a8708c50a89d6872ee6ce495~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096852&x-signature=sLUNw%2BS%2BTbm0JX6totUAO4hycWw%3D"
+                    ],
+                    description: "八仙山国家级自然保护区是中国重要的生物多样性保护区之一，拥有丰富的动植物资源。这里是研究生物多样性和生态保护的理想场所，也是生态旅游的好去处。",
+                    details: [
+                        "成立时间：1995年",
+                        "面积：约150平方公里",
+                        "主要保护对象：亚热带常绿阔叶林生态系统",
+                        "珍稀动植物：珙桐、红豆杉、大熊猫、金丝猴",
+                        "科研设施：生态监测站、植物标本馆、野生动物观测点"
+                    ]
+                }
+            ];
+            
+            // 打开模态框
+            function openModal(productId) {
+                const product = productDetails.find(p => p.id === productId);
+                
+                if (product) {
+                    modalTitle.textContent = product.title;
+                    
+                    // 构建模态框内容
+                    let content = '';
+                    
+                    // 添加图片
+                    if (product.images && product.images.length > 0) {
+                        content += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">';
+                        product.images.forEach(image => {
+                            content += `<img src="${image}" alt="${product.title}" class="w-full h-64 object-cover rounded-lg">`;
+                        });
+                        content += '</div>';
+                    }
+                    
+                    // 添加描述
+                    content += `<p class="text-gray-600 mb-6">${product.description}</p>`;
+                    
+                    // 添加详细信息
+                    if (product.details && product.details.length > 0) {
+                        content += '<div class="bg-gray-50 p-6 rounded-lg">';
+                        content += '<h4 class="font-bold text-primary mb-4">详细信息</h4>';
+                        content += '<ul class="space-y-2">';
+                        product.details.forEach(detail => {
+                            content += `<li class="flex items-start">
+                                <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                                <span>${detail}</span>
+                            </li>`;
+                        });
+                        content += '</ul>';
+                        content += '</div>';
+                    }
+                    
+                    // 添加关闭按钮
+                    content += '<div class="mt-6 text-center">';
+                    content += '<button id="modal-close-btn" class="bg-primary hover:bg-dark text-white font-bold py-2 px-6 rounded-full transition-all-300">关闭</button>';
+                    content += '</div>';
+                    
+                    modalContent.innerHTML = content;
+                    
+                    // 显示模态框
+                    productModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // 添加关闭按钮事件
+                    document.getElementById('modal-close-btn').addEventListener('click', closeModalHandler);
+                }
+            }
+            
+            // 关闭模态框
+            function closeModalHandler() {
+                productModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // 点击查看详情按钮
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    openModal(productId);
+                });
+            });
+            
+            // 点击关闭按钮
+            closeModal.addEventListener('click', closeModalHandler);
+            
+            // 点击模态框外部关闭
+            productModal.addEventListener('click', function(e) {
+                if (e.target === productModal) {
+                    closeModalHandler();
+                }
+            });
+            
+            // 联系表单验证
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+            
+            // 表单提交
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // 验证姓名
+                if (!nameInput.value.trim()) {
+                    showError(nameInput, '请输入您的姓名');
+                    isValid = false;
+                } else {
+                    hideError(nameInput);
+                }
+                
+                // 验证电话
+                const phonePattern = /^1[3-9]\d{9}$/;
+                if (!phoneInput.value.trim()) {
+                    showError(phoneInput, '请输入您的电话号码');
+                    isValid = false;
+                } else if (!phonePattern.test(phoneInput.value.trim())) {
+                    showError(phoneInput, '请输入正确的电话号码');
+                    isValid = false;
+                } else {
+                    hideError(phoneInput);
+                }
+                
+                // 验证邮箱
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailInput.value.trim()) {
+                    showError(emailInput, '请输入您的邮箱地址');
+                    isValid = false;
+                } else if (!emailPattern.test(emailInput.value.trim())) {
+                    showError(emailInput, '请输入正确的邮箱地址');
+                    isValid = false;
+                } else {
+                    hideError(emailInput);
+                }
+                
+                // 验证留言内容
+                if (!messageInput.value.trim()) {
+                    showError(messageInput, '请输入您的留言内容');
+                    isValid = false;
+                } else {
+                    hideError(messageInput);
+                }
+                
+                // 如果表单验证通过
+                if (isValid) {
+                    // 模拟表单提交
+                    alert('感谢您的留言，我们会尽快与您联系！');
+                    contactForm.reset();
+                }
+            });
+            
+            // 显示错误信息
+            function showError(input, message) {
+                const errorElement = input.nextElementSibling;
+                errorElement.textContent = message;
+                errorElement.classList.remove('hidden');
+                input.classList.add('border-red-500');
+            }
+            
+            // 隐藏错误信息
+            function hideError(input) {
+                const errorElement = input.nextElementSibling;
+                errorElement.textContent = '';
+                errorElement.classList.add('hidden');
+                input.classList.remove('border-red-500');
+            }
+            
+            // 输入框焦点事件
+            [nameInput, phoneInput, emailInput, messageInput].forEach(input => {
+                input.addEventListener('focus', function() {
+                    hideError(this);
+                });
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            // 监听滚动事件
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+            });
+            
+            // 点击返回顶部
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 景点卡片3D效果
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const xAxis = (rect.width / 2 - x) / 10;
+                    const yAxis = (rect.height / 2 - y) / 10;
+                    
+                    card.querySelector('.product-card-inner').style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg) scale(1.02)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    card.querySelector('.product-card-inner').style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
